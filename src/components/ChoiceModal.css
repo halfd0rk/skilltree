@@ -1,0 +1,114 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    display: flex;
+    gap: 30px;
+    perspective: 1000px;
+}
+
+/* Override warcraftcn card sizing for our choice cards */
+.choice-card[data-slot="card"] {
+    width: 280px !important;
+    height: auto !important;
+    min-height: 380px;
+    padding: 0 !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.choice-card[data-slot="card"]:hover {
+    transform: translateY(-10px) scale(1.05);
+    filter: drop-shadow(0 0 20px var(--card-color, #ffd700))
+            drop-shadow(0 0 40px rgba(255, 215, 0, 0.4));
+}
+
+/* Card header styling */
+.choice-card [data-slot="card-header"] {
+    padding-top: 44px !important;
+    text-align: center;
+}
+
+.choice-title[data-slot="card-title"] {
+    font-size: 1.2rem !important;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    text-align: center;
+    padding-bottom: 12px;
+    position: relative;
+}
+
+.choice-title[data-slot="card-title"]::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 1px;
+    background: rgba(255, 215, 0, 0.3);
+}
+
+/* Card content styling */
+.choice-content[data-slot="card-content"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    padding: 16px 20px !important;
+}
+
+.choice-icon {
+    font-size: 4rem;
+    margin: 16px 0;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.4));
+}
+
+.choice-description {
+    text-align: center;
+    color: #c9a66b;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Card footer with button */
+.choice-footer[data-slot="card-footer"] {
+    justify-content: center !important;
+    padding: 16px 20px 24px !important;
+}
+
+/* Warcraftcn button styling - use zoom for proper clickable area */
+.choice-card [data-slot="button"] {
+    zoom: 0.41;
+    font-size: 195%;
+    transition: zoom 0.2s ease;
+}
+
+.choice-card:hover [data-slot="button"] {
+    zoom: 0.45;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

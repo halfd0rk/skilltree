@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap");
+
+.fantasy {
+  font-family: "Cinzel", serif;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+}
+
+.wc-btn-bg {
+  background-image: url("https://warcraftcn.com/warcraftcn/button-bg.webp");
+}
+
+.wc-btn-bg-sm {
+  background-image: url("https://warcraftcn.com/warcraftcn/button-bg-sm.webp");
+}
+
+.wc-btn-bg-frame {
+  background-image: url("https://warcraftcn.com/warcraftcn/button-bg-with-frame.webp");
+}
+
+.wc-btn-bg-frame-sm {
+  background-image: url("https://warcraftcn.com/warcraftcn/button-bg-with-frame-sm.webp");
+}
+
+.wc-card-bg {
+  background-image: url("https://warcraftcn.com/warcraftcn/card-bg.webp");
+}
+
+.wc-input-bg {
+  background-image: url("https://warcraftcn.com/warcraftcn/input-frame.webp");
+}

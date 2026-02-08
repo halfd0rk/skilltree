@@ -1,0 +1,10 @@
+.rune-icon {
+    display: inline-block;
+    background-image: url('/ui/runes_nordic/Runes 32x32.png');
+    background-repeat: no-repeat;
+    image-rendering: auto;
+    vertical-align: middle;
+    /* Ensure crisp scaling */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}

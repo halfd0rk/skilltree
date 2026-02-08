@@ -1,0 +1,339 @@
+.stats-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(20, 20, 40, 0.9));
+    border: 1px solid rgba(100, 100, 200, 0.5);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 250px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.stats-panel.minimized {
+    padding: 15px 20px;
+    min-width: auto;
+}
+
+.stats-header {
+    margin-bottom: 20px;
+    text-align: center;
+    user-select: none;
+}
+
+.stats-panel.minimized .stats-header {
+    margin-bottom: 0;
+}
+
+.stats-header h2 {
+    margin: 0 0 10px 0;
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(100, 100, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.stats-panel.minimized .stats-header h2 {
+    margin: 0;
+}
+
+.expand-icon {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.points-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.points-display {
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Dynamic progress bar wrapper */
+.points-bar-wrapper {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    margin-top: 8px;
+    image-rendering: pixelated;
+}
+
+.points-bar-frame {
+    position: absolute;
+    inset: 0;
+    background: url('/ui/pixel_quest/Dynamic Bars/F_UI_DynamicBar_A1.png') no-repeat center;
+    background-size: 100% 100%;
+    image-rendering: pixelated;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.points-bar-bg {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    right: 6px;
+    bottom: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+}
+
+.points-bar-fill {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    right: 6px;
+    bottom: 4px;
+    background: linear-gradient(180deg, #6dff6d 0%, #2ab82a 40%, #1a8a1a 100%);
+    z-index: 1;
+    transition: width 0.4s ease;
+    box-shadow: 0 0 8px rgba(77, 255, 136, 0.4);
+    max-width: 100%;
+}
+
+/* Talent points bar - gold color */
+.points-bar-fill.talent-bar {
+    background: linear-gradient(180deg, #ffe066 0%, #ffaa00 40%, #cc8800 100%);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+.reset-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    line-height: 1;
+}
+
+.reset-button:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.random-assign-button {
+    background: linear-gradient(135deg, #4a4a6a, #3a3a5a);
+    border: 1px solid rgba(100, 100, 200, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.random-assign-button:hover {
+    background: linear-gradient(135deg, #5a5a7a, #4a4a6a);
+    border-color: #4dff88;
+    box-shadow: 0 0 12px rgba(77, 255, 136, 0.3);
+    transform: scale(1.05);
+}
+
+.random-assign-button:active {
+    transform: scale(0.95);
+}
+
+.points-spent {
+    color: #4dff88;
+    text-shadow: 0 0 10px rgba(77, 255, 136, 0.5);
+}
+
+.points-separator {
+    color: #666;
+    margin: 0 8px;
+}
+
+.points-max {
+    color: #aaa;
+}
+
+.points-max.editable {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.points-max.editable:hover {
+    color: #4dff88;
+}
+
+.points-max-input {
+    width: 80px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #4dff88;
+    border-radius: 4px;
+    color: #4dff88;
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 0 4px;
+    outline: none;
+}
+
+.points-max-input::-webkit-inner-spin-button,
+.points-max-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.branch-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(100, 100, 200, 0.3);
+}
+
+.branch-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    border-left: 3px solid #666;
+    transition: all 0.3s;
+}
+
+.branch-stat[data-branch="strength"] {
+    border-left-color: #ff6b35;
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+}
+
+.branch-stat[data-branch="intellect"] {
+    border-left-color: #00d9ff;
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+.branch-stat[data-branch="dexterity"] {
+    border-left-color: #39ff14;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+}
+
+.branch-stat[data-branch="wisdom"] {
+    border-left-color: #ff10f0;
+    box-shadow: 0 0 10px rgba(255, 16, 240, 0.3);
+}
+
+.branch-stat[data-branch="presence"] {
+    border-left-color: #9d4edd;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.3);
+}
+
+.branch-stat[data-branch="toughness"] {
+    border-left-color: #ffd60a;
+    box-shadow: 0 0 10px rgba(255, 214, 10, 0.3);
+}
+
+.branch-name {
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: #ddd;
+}
+
+.branch-count {
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+/* Talent Points Section */
+.talent-points-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(100, 100, 200, 0.3);
+    text-align: center;
+}
+
+.talent-points-section h3 {
+    margin: 0 0 8px 0;
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.talent-points-display {
+    font-family: 'PixelQuest', 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.talent-points-spent {
+    color: #888;
+}
+
+.talent-points-spent.has-available {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    animation: pulse-gold 2s ease-in-out infinite;
+}
+
+@keyframes pulse-gold {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.talent-points-available {
+    color: #aaa;
+}
+
+.talent-points-hint {
+    margin-top: 5px;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.next-talent-hint {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.unspent-hint {
+    color: #ffd700;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+}
+
+.controls-hint {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.controls-hint p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
